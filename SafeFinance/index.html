@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeFinance</title>
+    <!-- AdSense -->
+    <script data-ad-client="ca-pub-5350696215472161" async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+        h1 { text-align: center; color: #2c3e50; }
+        .button { display: block; margin: 20px auto; padding: 15px 25px; font-size: 18px; background: #27ae60; color: white; border: none; border-radius: 8px; cursor: pointer; }
+        .button:hover { background: #2ecc71; }
+        #result { text-align: center; font-size: 20px; margin-top: 20px; }
+        .ad-container { text-align: center; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+    <h1>SafeFinance</h1>
+
+    <label>Capitale iniziale (€):</label>
+    <input type="number" id="capitale" value="1000"><br><br>
+
+    <label>Rendimento annuo (%):</label>
+    <input type="number" id="rendimento" value="5"><br><br>
+
+    <label>Numero di anni:</label>
+    <input type="number" id="anni" value="5"><br><br>
+
+    <button class="button" onclick="calcola()">Calcola Capitale</button>
+
+    <div id="result"></div>
+
+    <!-- Banner AdSense -->
+    <div class="ad-container">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-5350696215472161"
+             data-ad-slot="4639623166"
+             data-ad-format="auto"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+
+    <script>
+        function calcolaCapitale1Anno(cap, rend) {
+            return cap + cap * rend / 100;
+        }
+
+        function calcolaCapitalePiuAnni(cap, rend, anni) {
+            let capitale = cap;
+            for(let i = 1; i <= anni; i++) {
+                capitale = calcolaCapitale1Anno(capitale, rend);
+            }
+            return capitale.toFixed(2);
+        }
+
+        function calcola() {
+            const cap = parseFloat(document.getElementById('capitale').value);
+            const rend = parseFloat(document.getElementById('rendimento').value);
+            const anni = parseInt(document.getElementById('anni').value);
+
+            const risultato = calcolaCapitalePiuAnni(cap, rend, anni);
+            document.getElementById('result').innerHTML = 
+                `Dopo ${anni} anni il tuo capitale sarà € ${risultato}`;
+        }
+    </script>
+
+</body>
+</html>
